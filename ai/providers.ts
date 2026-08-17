@@ -80,7 +80,7 @@ const languageModels = {
   ),
   "qwen3:4b-F16": wrapLanguageModel(
     {
-      model: dmrClient("jimclark106/qwen3:4b-F16", { stream: false }),
+      model: dmrClient("qzstatick/qwen3:4b-F16", { stream: false }),
       middleware
     }
   ),

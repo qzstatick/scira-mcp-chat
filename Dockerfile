@@ -1,33 +1,42 @@
-# Production stage
-FROM node:18-alpine
+# Build stage
+FROM node:22-alpine AS builder
 
 # Enable corepack to use pnpm
 RUN corepack enable
 
-# Set working directory
 WORKDIR /app
 
 # Copy package files
 COPY package.json pnpm-lock.yaml ./
 
-# Install only production dependencies
-RUN pnpm install
+# Install all dependencies
+RUN pnpm install --frozen-lockfile
 
+# Copy source
 COPY . .
 
+# Build Next.js app (without turbopack for Alpine compatibility)
 RUN pnpm run build
 
-# Create non-root user
-#RUN addgroup -g 1001 -S nodejs
-#RUN adduser -S nextjs -u 1001
+# Production stage
+FROM node:22-alpine
 
-# Change ownership of the app directory
-#RUN chown -R nextjs:nodejs /app
-#USER nextjs
+RUN corepack enable
 
-# Expose port (adjust as needed)
+WORKDIR /app
+
+# Copy package.json for production dependencies
+COPY package.json pnpm-lock.yaml ./
+
+# Install only production dependencies
+RUN pnpm install --frozen-lockfile --prod
+
+# Copy built app from builder
+COPY --from=builder /app/.next ./.next
+COPY --from=builder /app/public ./public
+
+# Expose port
 EXPOSE 3000
 
-# Set entrypoint
+# Start app
 ENTRYPOINT ["pnpm", "run", "start"]
-
