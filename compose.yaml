@@ -14,7 +14,7 @@ services:
     provider:
       type: model
       options:
-        model: jimclark106/qwen3:4b-F16
+        model: qzstatick/qwen3:4b-F16
 
   #########
   # MCPS
@@ -56,7 +56,7 @@ services:
       start_period: 10s
 
   initialize-chat-store-schema:
-    image: jimclark106/initialize-chat-store-schema
+    image: qzstatick/initialize-chat-store-schema
     build:
       context: .
       dockerfile: Dockerfile.initialize-chat-store-schema
@@ -70,7 +70,7 @@ services:
   # AGENT UI
   ##########
   mcp-ui:
-    image: jimclark106/mcp-ui
+    image: qzstatick/mcp-ui
     build:
       context: .
       dockerfile: Dockerfile

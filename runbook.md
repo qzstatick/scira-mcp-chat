@@ -25,7 +25,7 @@ docker container rm docker-prompts
 docker buildx build \
               --builder hydrobuild \
               --push \
-              -t jimclark106/initialize-chat-store-schema \
+              -t qzstatick/initialize-chat-store-schema \
               --platform linux/amd64,linux/arm64 \
               --file Dockerfile.initialize-chat-store-schema \
               .
@@ -33,7 +33,7 @@ docker buildx build \
 
 ```sh
 docker buildx build \
-              -t jimclark106/mcp-ui \
+              -t qzstatick/mcp-ui \
               --platform linux/amd64,linux/arm64 \
               --builder hydrobuild \
               --push \
